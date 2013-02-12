@@ -1,6 +1,6 @@
 JRubyFX is a JRuby library that makes it easy to write [JavaFX](http://www.oracle.com/us/technologies/java/fx/overview/index.html) applications in Ruby.
 
-* [Getting Started](GettingStarted)
+* [Getting Started](Getting-Started)
 
 
 ## Deploying JRubyFX Applications
