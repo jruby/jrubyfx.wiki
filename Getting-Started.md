@@ -274,12 +274,12 @@ Code listing for Hello.fxml:
 
 <VBox alignment="CENTER" xmlns:fx="http://javafx.com/fxml">
   <children>
-	<Label fx:id="helloLabel" text="Hello World!" underline="true">
+	<Label fx:id="hello_label" text="Hello World!" underline="true">
 	  <font>
 	    <Font size="66.0" />
 	  </font>
 	</Label>
-	<Button mnemonicParsing="false" onAction="#sayClicked" prefHeight="49.0" prefWidth="166.0" text="Click Me!">
+	<Button mnemonicParsing="false" onAction="#say_clicked" prefHeight="49.0" prefWidth="166.0" text="Click Me!">
 	  <font>
 	    <Font size="23.0" />
 	  </font>
