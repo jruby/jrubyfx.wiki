@@ -6,12 +6,12 @@ The DSL + Builders
 ------------------
 The DSL and builders is the first "pillar" of JRubyFX. It comprises roughly of the following files:
 
- * jrubyfx/fxml_module.rb
+ * jrubyfx/module.rb
  * jrubyfx/dsl.rb
  * jrubyfx/utils/common_utils.rb
 
-### fxml_module.rb: `build` and `with`
-fxml_module.rb is where the `JRubyFX` module is defined and contains two very important methods: `build` and `with`. Whenever a class imports the `JRubyFX` module, they gain these two methods.
+### module.rb: `build` and `with`
+module.rb is where the `JRubyFX` module is defined and contains two very important methods: `build` and `with`. Whenever a class imports the `JRubyFX` module, they gain these two methods.
 
 `with` takes an object, a list of properties, and an optional block. It first applies the properties to the object, then calls the block *in the context of the object*. This enables you to avoid having to type the object's name each time you set a property. On the downside, local instance variables and methods are inaccessable and must be accessed from local closure variables.
 
@@ -75,35 +75,31 @@ The FXML support
 At the moment, due to licensing, FXML support is split into two gems: JRubyFX proper and JRubyFX-FxmlLoader. JRubyFX-FxmlLoader is a port of the javafx.fxml.FXMLLoader class to JRuby with a few tweaks such that it supports  Ruby controllers and controls much better. FXML support is contained in the following files:
 
  * *jrubyfx-fxmlloader* gem
- * jrubyfx/fxml_controller.rb
- * jrubyfx/fxml_module.rb
+ * jrubyfx/controller.rb
+ * jrubyfx/module.rb
 
-### fxml_controller.rb
+### controller.rb
 Aka where the action is. All FXML controlers must `include JRubyFX::Controller` to work properly.
 Once it has been included, a class gains several methods and metaprogramming constructs. The most important ones are probbably:
 
- * `fxml_root` 
+ * `fxml` & `fxml_root`
  * `load_into`
  * `on`
  * `css`
 
-#### `fxml_root`
-`fxml_root` enables a controller to specify the default fxml file it is a controller for if the filename is not the same as its class name.
+#### `fxml` & `fxml_root`
+`fxml` enables a controller to specify the default fxml file it is a controller for if the filename is not the same as its class name.
 
 Example:
 ```ruby
+fxml_root File.dirname(__FILE__)
+# only need this once. Says that all fxml files are in the same dir as this file
+
 class MyObject
   include JRubyFX::Controller
-  fxml_root "MyObject.fxml"
+  fxml "MyObject.fxml"
 end
 ```
-is the same as
-```ruby
-class MyObject
-  include JRubyFX::Controller
-end
-```
-since the names of the file and class are the same.
 
 #### `load_into`
 This is the primary way to create the main scene's controller (use `new` for custom control controllers). The only required argument is the scene to load it into, but it has more options such as the filename to load, scene properties, initialization arguments, etc.
@@ -138,7 +134,7 @@ end
 #### `css` and friends
 These are conveinence methods for calling `scene.lookup` and friends
 
-### fxml_module.rb
+### module.rb
 At the end of this file are several class methods that enable you to easily define FXML-exportable properties. Since FXML is all strings, these define a *propertyname*GetType method that returns the ruby class that corresponds to the type of the properties
 
 ### FxmlLoader
@@ -162,8 +158,8 @@ This binary allows you to generate a jar file from the jruby-complete.jar. This 
 ### Rake tasks
 Several things like jarification are in jrubyfx_tasks.rb
 
-### fxml_application.rb and java_fx_impl.rb
+### application.rb and java_fx_impl.rb
 This is a launcher that uses java_fx_impl.rb to properly launch javafx from ruby.
 
-### jfx_imports.rb
+### part_imports.rb / imports.rb
 This imports all JavaFX classes so we can use them and creates the javaFX tree that several other classes use.
