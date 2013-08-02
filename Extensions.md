@@ -118,5 +118,30 @@ FXML for above example:
 
 
 
-## UI via code
-TODO
+## UI via code (aka the DSL)
+`Timeline#animate` is provided for simpler animation api. Syntax:
+```ruby
+timeline do #
+  animate foo_property, 0.sec => 5.sec, from_value => to_value
+  animate foo_property, 0.sec => [1.sec, 2.sec, 5.sec], from_value => [point_value, point_value, to_value]
+end
+```
+
+
+
+All Events support removing the `set` from their names. Example (both are the same):
+```ruby
+button.set_on_action { ... }
+button.on_action { ... }
+```
+
+
+
+All enums and most constants support symbol values:
+```ruby
+scene.fill = :green
+```
+
+`javafx::stage::FileChooser#add_extension_filter` and `javafx::stage::FileChooser#add_extension_filters` support easier ways to add extension filters to file choosers, and will auto-detect file extensions
+
+TODO: more
