@@ -1,9 +1,9 @@
 JRubyFX is a pure Ruby wrapper for [JavaFX](http://www.oracle.com/us/technologies/java/fx/overview/index.html).
 
-* [Getting Started](Getting-Started)
-* [JRubyFX API Extensions](Extensions)
-* [Syntax notes](JRubyFX-syntax)
-* [Developer Overview](Developer-Overview)
+* [Getting Started](wiki/Getting-Started)
+* [JRubyFX API Extensions](wiki/Extensions)
+* [Syntax notes](wiki/JRubyFX-syntax)
+* [Developer Overview](wiki/Developer-Overview)
 
 
 ## Deploying JRubyFX Applications
