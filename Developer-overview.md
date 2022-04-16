@@ -72,11 +72,11 @@ All this new information is then massaged into precompiled.rb, which is then muc
 
 The FXML support
 ----------------
-At the moment, due to licensing, FXML support is split into two gems: JRubyFX proper and JRubyFX-FxmlLoader. JRubyFX-FxmlLoader is a port of the javafx.fxml.FXMLLoader class to JRuby with a few tweaks such that it supports  Ruby controllers and controls much better. FXML support is contained in the following files:
+As of 2.0, FXML support uses the native JavaFX FXMLLoader. The old JRubyFX-FxmlLoader is no longer needed and can be removed
 
- * *jrubyfx-fxmlloader* gem
- * jrubyfx/controller.rb
- * jrubyfx/module.rb
+ * fxml_helper.rb
+ * controller.rb
+ * module.rb
 
 ### controller.rb
 Aka where the action is. All FXML controlers must `include JRubyFX::Controller` to work properly.
@@ -136,14 +136,6 @@ These are conveinence methods for calling `scene.lookup` and friends
 
 ### module.rb
 At the end of this file are several class methods that enable you to easily define FXML-exportable properties. Since FXML is all strings, these define a *propertyname*GetType method that returns the ruby class that corresponds to the type of the properties
-
-### FxmlLoader
-FxmlLoader (in contrast to the java FXMLLoader) is the ruby gem-based loader for ruby FXML files. It is very close to FXMLLoader (mostly a regex job) and differs significantly in only these areas:
-
- * Logging. Set `$DEBUG_IT_FXML` to true for megabytes of easily greppable debug spew. Yes there are spelling mistakes and grammer errors, that makes it very greppable and unique.
- * `instance_variable_set` instead of java fields on the controler and procs instead of hard-wired methods
- * RubyObjectBeanAdapter for Ruby object support (uses *propertyname*GetType methods)
- * RubyWrapperBeanAdapter.coerce is slighly more adapted for ruby coercion
 
 Random Other Stuff
 ------------------
