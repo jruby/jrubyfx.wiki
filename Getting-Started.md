@@ -1,6 +1,6 @@
 Using JRubyFX
 ===============
-This guide assumes you have basic knowledge of Ruby, and have JRuby 1.7.4 or greater and Java 7u6 or greater installed. Java 6 will also work if you are on Windows and download JavaFX runtime separately and put its path in JFX_DIR enviroment variable. At the moment (May 2013), OpenJDK will unfortunatly not work as it does not have JavaFX. Supposedly OpenJDK 8 will support JFX.
+This guide assumes you have basic knowledge of Ruby, and have JRuby 9.3.4 or greater and Java 8 or greater installed. Java 9+ will also work, but see the notes under Modules. JavaFX is not built into all jdks, so we recommend the JDK+FX builds of Zulu OpenJDK.
 
 Installing JRubyFX
 --------------------
@@ -9,6 +9,19 @@ The first thing you need to do is to install the JRubyFX gem.
 	$ gem install jrubyfx
 
 Success! JRubyFX should be installed now!
+
+Java Modules (Using Java 9+)
+-----------------------------------------
+JRuby was harmed by java adoping modules. If you get strange method errors, ensure all JavaFX modules are opened for JRuby. 
+
+The file `module-opens.txt` in the root folder of this repository should be appended to `bin/.jruby.java_opts` in your JRuby install. Alternatively, for simple applications only, you can add the flags: `-J--add-opens=javafx.graphics/com.sun.javafx.application=org.jruby.dist -J--add-opens=javafx.graphics/javafx.stage=org.jruby.dist`
+
+To generate that list for another version of java, run:
+```sh
+# in a folder with all the javafx jars
+$ for f in *.jar; do b=`basename $f .jar`; unzip $f -d $b/; done
+$ (for file in `find . -type f`; do echo `dirname $file`;done) |sort -u | grep -v META-INF |sed -n 's,./\([^/]\+\)/\(.\+\),--add-opens=\1V\2=org.jruby.dist,p' | tr / . | tr V /
+```
 
 Creating your first JRubyFX application
 -----------------------------------------
@@ -322,7 +335,7 @@ Now you know the basics of FXML and JRubyFX! If you haven't already, I suggest l
 ### Enums
 All JavaFX enums can be written as either Enum::VALUE or :value. The ruby-style symbols should be lowercase snake (my_long_value) and will be automatically translated. In some cases, you can shorten the name even further (such as Modality::APPLICATION_MODAL can be :application_modal, :application, or just :app. See [the syntax notes wiki page](https://github.com/jruby/jrubyfx/wiki/JRubyFX-syntax) for more detail.
 
-**NOTE:** To take advantage of the automatic transation, you must use _javaclass_._my_property=_ and NOT _javaclass_._setMyProperty_
+**NOTE:** To take advantage of the automatic translation, you must use _javaclass_._my_property=_ and NOT _javaclass_._setMyProperty_
 
 ### A note about RDoc
 Most classes can be used 100% the Java way, but several have fun overrides/new methods to make them more ruby-ish. All the RDoc for Java::** classes shows these extensions (also visible in lib/javafx/core_ext/*.rb).
